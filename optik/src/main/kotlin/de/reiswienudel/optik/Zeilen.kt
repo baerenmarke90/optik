@@ -14,6 +14,7 @@ import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -121,7 +122,7 @@ fun <T> SelectRow(
     var open by rememberSaveable { mutableStateOf(false) }
     val arrow = Optik.colors.secondaryLabel.faded(!enabled)
     RowItem(title, label(selected), icon, enabled = enabled, trail = { Ico(R.drawable.lucide_chevron_down, tint = arrow, size = 20.dp) }) { open = true }
-    DropdownMenu(open, { open = false }, shape = RoundedCornerShape(OptikSize.fieldCorner)) {
+    DropdownMenu(open, { open = false }, shape = RoundedCornerShape(OptikSize.fieldCorner), containerColor = MaterialTheme.colorScheme.surfaceContainerHighest) {
         options.forEach { option ->
             DropdownMenuItem(
                 { Text(label(option), style = OptikType.body) },
